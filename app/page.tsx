@@ -111,7 +111,7 @@ function Answer({ answer, matched }: { answer: LookupResponse; matched: string[]
                 {SIGNALS.map((signal) => {
                     const flag = answer[`is_${signal}`];
                     const state = flag === undefined ? 'absent' : (flag ? 'yes' : 'no');
-                    const words = { absent: 'paid plan', yes: 'yes', no: 'no' }[state];
+                    const words = { absent: 'not in your plan', yes: 'yes', no: 'no' }[state];
                     return (
                         <li key={signal} data-state={state} data-matched={matched.includes(signal) || undefined}>
                             {SIGNAL_NAMES[signal]}<span className="state">{words}</span>
@@ -128,7 +128,7 @@ function Fact({ name, value, missing = false }: { name: string; value: string | 
     return (
         <div>
             <dt>{name}</dt>
-            <dd className={known ? undefined : 'unknown'}>{known ? value : (missing ? 'On a paid plan' : 'Not known')}</dd>
+            <dd className={known ? undefined : 'unknown'}>{known ? value : (missing ? 'Not in your plan' : 'Not known')}</dd>
         </div>
     );
 }
