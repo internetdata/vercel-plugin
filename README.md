@@ -51,7 +51,7 @@ Out of the box no one is refused. Set these as environment variables on your Ver
 | `BLOCK_COUNTRIES` | | Countries to act on, as two-letter codes, such as `CU, IR, KP` |
 | `ALLOW_COUNTRIES` | | The only countries to let through; set this or `BLOCK_COUNTRIES` |
 | `BLOCK_ASNS` | | Networks to act on by AS number, such as `AS9009, AS14061` |
-| `BLOCK_COMPANIES` | | Companies to act on by domain or full name, such as `example.com, Example Hosting Inc` |
+| `BLOCK_COMPANIES` | | Companies to act on by domain or full name, separated by semicolons, such as `example.com; Example Hosting, Inc.` |
 | `ACTION` | `block` | `block` answers a visitor who matches with a `403`; `log` lets them through marked |
 | `ALLOW_IPS` | | Addresses and ranges never looked up, such as `203.0.113.7, 2001:db8::/32` |
 | `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health` |
@@ -82,7 +82,7 @@ On a paid plan, a crawler whose operator vouches for its address, such as Google
 
 ## Costs and failures
 
-Static files are never looked up, and each instance of the proxy keeps an address's answer for an hour. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the proxy checking anyone until it's fixed, and the template's page names it.
+Each instance of the proxy keeps an address's answer for an hour, and Next.js's own static files are never looked up. A file in `public/` is, since a path that looks like a file can be a page of yours: name its folder in `ALLOW_PATHS` to leave it alone. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the proxy checking anyone until it's fixed, and the template's page names it.
 
 ## What it sends
 

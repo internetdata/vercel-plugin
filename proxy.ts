@@ -1,25 +1,25 @@
 import { createGuard, defaultIpSelector } from 'internetdata-next';
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { resting } from './lib/client.ts';
 import { isAllowed } from './lib/config.ts';
-import { RECORD_HEADER, headerValue, visitorRecord } from './lib/record.ts';
+import { RECORD_HEADER, headerValue, visitorRecord, withoutRecord } from './lib/record.ts';
 import { refusal } from './lib/refusal.ts';
 import { judge } from './lib/rules.ts';
 import { client, settings, warn } from './lib/visitor.ts';
 
-// Pages and API routes, never a static file: a visitor refused the page gets nothing from its images.
+// Everything but Next.js's own static files. A path that only looks like a file, such as /blog/a.png, can be a page of
+// yours, so it is checked too.
 export const config = {
-    matcher: ['/((?!_next/static|_next/image|.*\\.(?:avif|css|gif|ico|jpe?g|js|map|mp4|otf|png|svg|ttf|txt|webm|webp|woff2?|xml)$).*)'],
+    matcher: ['/((?!_next/static|_next/image).*)'],
 };
 
 const guard = client === undefined || settings === undefined
     ? undefined
-    : createGuard({ client: client, timeoutMs: settings.timeoutMs, retries: 0 });
+    : resting(createGuard({ client: client, timeoutMs: settings.timeoutMs, retries: 0 }));
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
-    // Any copy of the header a visitor sent goes first, which is what lets your app trust it.
-    const headers = new Headers(request.headers);
-    headers.delete(RECORD_HEADER);
+    const headers = withoutRecord(request.headers);
     try {
         const refused = await check(request, headers);
         if (refused !== undefined) {

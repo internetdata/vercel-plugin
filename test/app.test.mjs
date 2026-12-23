@@ -97,9 +97,9 @@ describe('with no rules', () => {
         assert.equal(count(), 1);
     });
 
-    test('a static file is no lookup', async () => {
-        const res = await app.get('/icon.svg', '185.65.134.10');
-        assert.equal(res.status, 200);
+    test('Next.js\'s own files are no lookup', async () => {
+        const [chunk] = /\/_next\/static\/[^"]+/.exec(await (await app.get('/', VPN, BROWSER)).text());
+        assert.equal((await app.get(chunk, '185.65.134.10')).status, 200);
         assert.equal(seen.some((call) => call.ip === '185.65.134.10'), false);
     });
 
@@ -136,6 +136,9 @@ describe('with rules', () => {
         const call = await app.get('/api/visitor', VPN);
         assert.deepEqual([call.status, await call.json()], [403, { error: 'access denied' }]);
         assert.match(app.log(), /"internetdata":"block","ip":"185\.65\.134\.1","signals":\["vpn"\]/);
+        for (const path of ['/icon.svg', '/blog/a.png', '/api/visitor/x.css']) {
+            assert.equal((await app.get(path, VPN)).status, 403, `${path} only looks like a file`);
+        }
     });
 
     test('a rule the plan can\'t answer matches no one and is logged once', async () => {
