@@ -1,0 +1,41 @@
+{
+    "name": "internetdata-vercel",
+    "private": true,
+    "version": "1.0.0",
+    "description": "A Next.js app that looks up every visitor with the InternetData API in its proxy, and tags or blocks them by country, network, company and privacy signals.",
+    "type": "module",
+    "license": "MIT",
+    "homepage": "https://internetdata.io",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/internetdata/vercel-plugin.git"
+    },
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint",
+        "typecheck": "next typegen && tsc --noEmit",
+        "test": "next build && node --test test/*.test.*"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "@internetdata/internetdata": "^3.6.1",
+        "geist": "^1.10.0",
+        "internetdata-next": "^2.0.9",
+        "next": "^16.5.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@mslmio/eslint-config": "^2.8.0",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "eslint": "^10.17.0",
+        "typescript": "^6.0.3"
+    }
+}
