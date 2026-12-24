@@ -1,7 +1,7 @@
 import { InternetDataError } from '@internetdata/internetdata';
 import type { Lookup } from '@internetdata/internetdata/middleware';
 
-import { createClient, onceEach } from './client.ts';
+import { createClient, onceEach, resting } from './client.ts';
 import { parseSettings } from './config.ts';
 import { visitorRecord, type VisitorRecord } from './record.ts';
 import { judge } from './rules.ts';
@@ -19,7 +19,7 @@ export const problems = parsed.ok ? [] : parsed.problems;
 export const settings = parsed.ok ? parsed.settings : undefined;
 export const client = settings === undefined
     ? undefined
-    : createClient(settings, USER_AGENT);
+    : createClient(settings, USER_AGENT, 10_000, resting(fetch));
 
 if (problems.length > 0) {
     warn(`checking no one until these are fixed: ${problems.join('; ')}`);

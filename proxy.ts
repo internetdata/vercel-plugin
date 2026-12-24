@@ -1,7 +1,6 @@
 import { createGuard, defaultIpSelector } from 'internetdata-next';
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { resting } from './lib/client.ts';
 import { isAllowed } from './lib/config.ts';
 import { RECORD_HEADER, headerValue, visitorRecord, withoutRecord } from './lib/record.ts';
 import { refusal } from './lib/refusal.ts';
@@ -16,7 +15,7 @@ export const config = {
 
 const guard = client === undefined || settings === undefined
     ? undefined
-    : resting(createGuard({ client: client, timeoutMs: settings.timeoutMs, retries: 0 }));
+    : createGuard({ client: client, timeoutMs: settings.timeoutMs, retries: 0, failClosed: settings.failClosed });
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
     const headers = withoutRecord(request.headers);
