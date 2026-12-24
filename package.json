@@ -1,7 +1,7 @@
 {
     "name": "internetdata-vercel",
     "private": true,
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "A Next.js app that looks up every visitor with the InternetData API in its proxy, and tags or blocks them by country, network, company and privacy signals.",
     "type": "module",
     "license": "MIT",

@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.3 - 2026-12-24
+
+### Fixes
+
+- Drop a visitor's own copy of the `X-InternetData` header when its name is spelled with a dot, which PHP reads as the same name ([`e6e2a1d`](https://github.com/internetdata/vercel-plugin/commit/e6e2a1d92a47c2aa15691053502604a699358b18))
+
 ## 1.0.2 - 2026-12-24
 
 ### Fixes
