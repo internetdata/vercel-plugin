@@ -35,6 +35,7 @@ export async function lookUp(ip: string): Promise<VisitorRecord | undefined> {
         lookup = { ip: ip, result: await client.lookup(ip), blocked: false };
     } catch (err) {
         const error = err instanceof InternetDataError ? err : new InternetDataError('network', String(err));
+        warn(`a lookup failed (${error.kind}): ${error.message}`);
         lookup = { ip: ip, error: error, blocked: false };
     }
     return visitorRecord(lookup, judge(lookup, settings, warn));
