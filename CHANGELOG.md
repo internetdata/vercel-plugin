@@ -2,6 +2,15 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.2 - 2026-12-24
+
+### Fixes
+
+- Go on judging an address whose answer is kept while the API is down, rather than letting it through ([`d3b1e36`](https://github.com/internetdata/vercel-plugin/commit/d3b1e362f3698981f39f674b392a78e7a1d367a3))
+- Name the visitor's address in the record and the log of a lookup that failed during an outage, and have one lookup try the API after each rest ([`d3b1e36`](https://github.com/internetdata/vercel-plugin/commit/d3b1e362f3698981f39f674b392a78e7a1d367a3))
+- Say in the log that a visitor was refused, not let through, when a lookup fails under `FAIL_CLOSED` ([`d3b1e36`](https://github.com/internetdata/vercel-plugin/commit/d3b1e362f3698981f39f674b392a78e7a1d367a3))
+- Take a company whose name holds a domain in `BLOCK_COMPANIES`, such as `Amazon.com, Inc.`, which stopped every check ([`d3b1e36`](https://github.com/internetdata/vercel-plugin/commit/d3b1e362f3698981f39f674b392a78e7a1d367a3))
+
 ## 1.0.1 - 2026-12-24
 
 ### Fixes
