@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.4 - 2026-12-26
+
+### Fixes
+
+- Drop a visitor's own copy of the `X-InternetData` header when its name holds any mark a web server reads as a dash, such as `~` ([`3db49a8`](https://github.com/internetdata/vercel-plugin/commit/3db49a8a6eb91f729fa98e502f3ad4919b2e2435))
+- Take SDK 3.9.0, and name an `INTERNETDATA_BASE_URL` with a login in it as a wrong setting ([`3db49a8`](https://github.com/internetdata/vercel-plugin/commit/3db49a8a6eb91f729fa98e502f3ad4919b2e2435)), ([`e567688`](https://github.com/internetdata/vercel-plugin/commit/e567688cb045d317db7d7449024420b67273ab3a))
+
 ## 1.0.3 - 2026-12-24
 
 ### Fixes
