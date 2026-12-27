@@ -2,6 +2,19 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.6 - 2026-12-27
+
+### Fixes
+
+- Look up a path that can step out of `ALLOW_PATHS`, such as `/webhooks/..%252Fadmin`, which was taken for one under `/webhooks/`. A visitor you refuse could get in that way ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e), [`95da696`](https://github.com/internetdata/vercel-plugin/commit/95da6967c6bb2efc46e7986cd5b8ffaa8abfbc90))
+- Say in the README how an app with a `proxy.ts` of its own calls this one. Ending on a `NextResponse.next()` hands your pages a header the visitor forged ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Name a wrong setting on the page without what it holds, which could be a key pasted into the wrong one. Your project's log has the rest ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Ask a visitor no answer came for to try again in a minute, where `FAIL_CLOSED` showed them your `BLOCK_MESSAGE` ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Stop holding each request for another refusal once your key is refused or your quota is used up. The API is asked again every half minute ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Send a lookup once more when its connection had closed while the platform kept the code paused ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Leave `/webhooks/group%2Fproject` alone with `ALLOW_PATHS=/webhooks/`, since it steps out of nothing ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e))
+- Keep the `X-InternetData` header within 7,000 characters when a name in it is very long ([`783abc2`](https://github.com/internetdata/vercel-plugin/commit/783abc21e3273e3e2d219fce032f1c9a6dc4cd9e), [`95da696`](https://github.com/internetdata/vercel-plugin/commit/95da6967c6bb2efc46e7986cd5b8ffaa8abfbc90))
+
 ## 1.0.5 - 2026-12-27
 
 ### Fixes
