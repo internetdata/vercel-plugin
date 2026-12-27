@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.5 - 2026-12-27
+
+### Fixes
+
+- Say in the log when `BLOCK_COMPANIES` reads names with only commas between them, such as `Example Inc, Acme Inc`, as one company. Put a semicolon between two ([`9f5b9bf`](https://github.com/internetdata/vercel-plugin/commit/9f5b9bf4a97df493b50666e680de1dcd890a905a))
+- Take an `INTERNETDATA_BASE_URL` with an `@` in its path, which was refused as a login ([`b25e84b`](https://github.com/internetdata/vercel-plugin/commit/b25e84bb1f71cc26a1de0c7eec2f2d8cdf2fc95e))
+- Take SDK 3.9.1, which recognizes four more crawlers ([`e15c69e`](https://github.com/internetdata/vercel-plugin/commit/e15c69e7f3db12de00c63e15f361c56155b90063))
+
 ## 1.0.4 - 2026-12-26
 
 ### Fixes
