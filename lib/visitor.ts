@@ -1,7 +1,7 @@
 import { InternetDataError } from '@internetdata/internetdata';
 import type { Lookup } from '@internetdata/internetdata/middleware';
 
-import { createClient, onceEach, resting } from './client.ts';
+import { createClient, onceEach, reconnecting, resting } from './client.ts';
 import { parseSettings } from './config.ts';
 import { visitorRecord, type VisitorRecord } from './record.ts';
 import { judge } from './rules.ts';
@@ -14,12 +14,15 @@ export const warn = onceEach((message) => console.warn(message));
 
 const parsed = parseSettings(process.env);
 
-/** What is wrong with the environment variables, each opening with the variable's name. No one is checked until it's empty. */
+/**
+ * What is wrong with the environment variables, each opening with the variable's name. No one is checked until it's empty.
+ * It repeats what a variable holds, which can be a key pasted into the wrong one, so it's for the log and never a page.
+ */
 export const problems = parsed.ok ? [] : parsed.problems;
 export const settings = parsed.ok ? parsed.settings : undefined;
 export const client = settings === undefined
     ? undefined
-    : createClient(settings, USER_AGENT, 10_000, resting(fetch));
+    : createClient(settings, USER_AGENT, 10_000, resting(reconnecting(fetch)));
 
 if (problems.length > 0) {
     warn(`checking no one until these are fixed: ${problems.join('; ')}`);

@@ -16,7 +16,7 @@ The official [InternetData](https://internetdata.io/?utm_source=readme&utm_mediu
 3. Open the deployment. Its page shows what the lookup says about you, and about a VPN, a Tor node and a cloud server.
 4. Replace `app/page.tsx` with your own, and keep `proxy.ts` and `lib/`.
 
-To add it to an app you already have, copy `proxy.ts` and `lib/` into it and run `npm install @internetdata/internetdata internetdata-next zod`. Set `resolveJsonModule` and `allowImportingTsExtensions` to `true` in `tsconfig.json`. If your app has a `proxy.ts` of its own, call this one from it.
+To add it to an app you already have, copy `proxy.ts` and `lib/` beside its `app` folder, which some projects keep in `src/`, and run `npm install @internetdata/internetdata internetdata-next zod`. Set `resolveJsonModule` and `allowImportingTsExtensions` to `true` in `tsconfig.json`. If your app has a `proxy.ts` of its own, save this one as `visitor-proxy.ts`, copy its `matcher` into yours, import its `proxy` as `visitorProxy`, and end yours with `return visitorProxy(request)`. A `NextResponse.next()` of your own there would hand your pages an `x-internetdata` header the visitor forged.
 
 ## Read the visitor
 
@@ -54,9 +54,9 @@ Out of the box no one is refused. Set these as environment variables on your Ver
 | `BLOCK_COMPANIES` | | Companies to act on by domain or full name, separated by semicolons, such as `example.com; Example Hosting, Inc.` |
 | `ACTION` | `block` | `block` answers a visitor who matches with a `403`; `log` lets them through marked |
 | `ALLOW_IPS` | | Addresses and ranges never looked up, such as `203.0.113.7, 2001:db8::/32` |
-| `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health`. A path with an encoded slash or dot in it is looked up all the same |
+| `ALLOW_PATHS` | | Path prefixes never looked up, such as `/webhooks/, /api/health`. A path that can step out of them, such as `/webhooks/..%2Fadmin`, is looked up all the same |
 | `BLOCK_MESSAGE` | | The sentence a refused visitor reads, in place of one naming what was found |
-| `FAIL_CLOSED` | `false` | `true` refuses visitors while the API can't be reached |
+| `FAIL_CLOSED` | `false` | `true` refuses visitors while the API can't be reached, and asks them to try again in a minute |
 | `FORWARD` | `true` | Whether the answer reaches your app |
 | `TIMEOUT_MS` | `2500` | How long a lookup may hold a request before the visitor is let through |
 | `CACHE_TTL` | `3600` | How long an answer is kept, in seconds |
@@ -82,7 +82,7 @@ A crawler whose operator vouches for its address, such as Googlebot, is never re
 
 ## Costs and failures
 
-Each instance of the proxy keeps an address's answer for an hour, and Next.js's own static files are never looked up. A file in `public/` is, since a path that looks like a file can be a page of yours: name its folder in `ALLOW_PATHS` to leave it alone. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. A setting that's wrong stops the proxy checking anyone until it's fixed, and the template's page names it.
+Each instance of the proxy keeps an address's answer for an hour, and Next.js's own static files are never looked up. A file in `public/` is, since a path that looks like a file can be a page of yours: name its folder in `ALLOW_PATHS` to leave it alone. If the API doesn't answer within `TIMEOUT_MS`, or your quota is used up, the visitor goes through and the header says why, unless `FAIL_CLOSED` is `true`. After a refused key or a used-up quota, the API is asked again every half minute. A setting that's wrong stops the proxy checking anyone until it's fixed: the template's page names it, and your project's log says what's wrong with it.
 
 ## What it sends
 

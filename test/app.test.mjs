@@ -168,7 +168,8 @@ test('a setting that is wrong checks no one, and the page names it', async () =>
     const res = await app.get('/', '185.65.134.30', BROWSER);
     const html = await res.text();
     assert.equal(res.status, 200);
-    assert.match(html, /INTERNETDATA_API_KEY is not set/);
-    assert.match(html, /BLOCK names &quot;proxies&quot;/);
+    assert.match(html, /INTERNETDATA_API_KEY/);
+    assert.doesNotMatch(html, /proxies&quot;|is not set/, 'what a variable holds is no visitor\'s to read');
+    assert.match(app.log(), /INTERNETDATA_API_KEY is not set; BLOCK names "proxies"/);
     assert.equal(seen.some((call) => call.ip === '185.65.134.30'), false);
 });

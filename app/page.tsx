@@ -185,12 +185,14 @@ function Rules({ settings: rules }: { settings: Settings }) {
     );
 }
 
+// The names alone, since a problem's text repeats what the variable holds and anyone can open this page.
 function Problems() {
+    const names = problems.map((problem) => problem.split(' ', 1)[0]);
     return (
         <section className="card" aria-labelledby="problems">
             <h2 id="problems">Fix these first</h2>
-            <p className="note">No one is looked up until these environment variables are right:</p>
-            <ul className="problems">{problems.map((problem) => <li key={problem}><code>{problem}</code></li>)}</ul>
+            <p className="note">No one is looked up until these environment variables are right. Your project’s log says what’s wrong with each:</p>
+            <ul className="problems">{names.map((name) => <li key={name}><code translate="no">{name}</code></li>)}</ul>
         </section>
     );
 }
