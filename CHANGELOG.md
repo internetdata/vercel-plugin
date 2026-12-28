@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.7 - 2026-12-28
+
+### Fixes
+
+- Look up a path that steps out of `ALLOW_PATHS` in front of a `%00`, such as `/webhooks/..%00x`. A server that stops reading there takes it for `/`, and it was taken for one under `/webhooks/` ([`c8683da`](https://github.com/internetdata/vercel-plugin/commit/c8683daa49344e5d082762448736f09fea154c54), [`fb01942`](https://github.com/internetdata/vercel-plugin/commit/fb01942f6d5ccbf47cc2f5bfe0ebd0e1d4ff44f7))
+- Cut a name in the `X-InternetData` header only where leaving out the rest isn't enough, and never in the middle of a character. PHP refused the whole header over half of one ([`c8683da`](https://github.com/internetdata/vercel-plugin/commit/c8683daa49344e5d082762448736f09fea154c54))
+- Go on looking visitors up after one lookup is refused by a gateway's own page, where every lookup stopped for half a minute ([`fb01942`](https://github.com/internetdata/vercel-plugin/commit/fb01942f6d5ccbf47cc2f5bfe0ebd0e1d4ff44f7))
+- Keep a login out of the log when it's written into `INTERNETDATA_BASE_URL` with no `https://` in front ([`fb01942`](https://github.com/internetdata/vercel-plugin/commit/fb01942f6d5ccbf47cc2f5bfe0ebd0e1d4ff44f7))
+- Say in the README that `ALLOW_PATHS` leaves out your app's `basePath`. Since 1.0.6, a path written with it in front no longer matches ([`c8683da`](https://github.com/internetdata/vercel-plugin/commit/c8683daa49344e5d082762448736f09fea154c54))
+
 ## 1.0.6 - 2026-12-27
 
 ### Fixes
