@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.9 - 2026-12-28
+
+### Fixes
+
+- Look up more paths that can step out of `ALLOW_PATHS`: ones with a dot or slash encoded twice in part (`/webhooks/..%e0%2580%25afadmin`), in broken UTF-8, or written as a look-alike such as the full-width dot. A visitor you refuse could get in with one on a server that still takes it for one ([`9e3018c`](https://github.com/internetdata/vercel-plugin/commit/9e3018c145f42bf952f1d0df90d4689273729965), [`b7a9393`](https://github.com/internetdata/vercel-plugin/commit/b7a9393ce184da33469afa882f3a6669a52e0e36), [`a8bc343`](https://github.com/internetdata/vercel-plugin/commit/a8bc3439fec368f94b8858de276767fbc0eb9eeb))
+- Take a domain and a legal form with dots, such as `Example.com, S.R.L`, in `BLOCK_COMPANIES` again. It switched every check off since the last release ([`b7a9393`](https://github.com/internetdata/vercel-plugin/commit/b7a9393ce184da33469afa882f3a6669a52e0e36), [`a8bc343`](https://github.com/internetdata/vercel-plugin/commit/a8bc3439fec368f94b8858de276767fbc0eb9eeb))
+- Leave `INTERNETDATA_BASE_URL` out of the log when an address with a zone, such as `fe80::1%x`, is answered as a bad request. A visitor can write one where the app runs off its platform ([`9e3018c`](https://github.com/internetdata/vercel-plugin/commit/9e3018c145f42bf952f1d0df90d4689273729965))
+
 ## 1.0.8 - 2026-12-28
 
 ### Fixes
