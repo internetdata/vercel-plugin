@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.11 - 2026-12-29
+
+### Fixes
+
+- Read any path under `ALLOW_PATHS` in milliseconds. One request with a crafted path could keep the function busy until the platform stopped it ([`b03fa5d`](https://github.com/internetdata/vercel-plugin/commit/b03fa5d2262d9002f5c0f00ce45baf2c4d1b518e), [`9640fa1`](https://github.com/internetdata/vercel-plugin/commit/9640fa1cfb5c1013f74ce0433e36e405edbd25fe))
+- Leave long ordinary paths alone under `ALLOW_PATHS`. One past 4096 characters was looked up, such as a signed token, and its visitor could be refused ([`b03fa5d`](https://github.com/internetdata/vercel-plugin/commit/b03fa5d2262d9002f5c0f00ce45baf2c4d1b518e), [`9640fa1`](https://github.com/internetdata/vercel-plugin/commit/9640fa1cfb5c1013f74ce0433e36e405edbd25fe))
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/%c0%c0%ae%c0%c0%ae/admin` ([`b03fa5d`](https://github.com/internetdata/vercel-plugin/commit/b03fa5d2262d9002f5c0f00ce45baf2c4d1b518e), [`9640fa1`](https://github.com/internetdata/vercel-plugin/commit/9640fa1cfb5c1013f74ce0433e36e405edbd25fe))
+- Take an `INTERNETDATA_BASE_URL` with an `@` in its path wherever the InternetData library takes it. 1.0.10 called every one a wrong setting, and then checked nobody ([`9640fa1`](https://github.com/internetdata/vercel-plugin/commit/9640fa1cfb5c1013f74ce0433e36e405edbd25fe))
+- Take `s.as, example.com; example.net` in `BLOCK_COMPANIES` as the three domains it names ([`9640fa1`](https://github.com/internetdata/vercel-plugin/commit/9640fa1cfb5c1013f74ce0433e36e405edbd25fe))
+
 ## 1.0.10 - 2026-12-29
 
 ### Fixes
