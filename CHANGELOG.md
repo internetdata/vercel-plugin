@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.12 - 2026-12-30
+
+### Fixes
+
+- Check a visitor whose path under `ALLOW_PATHS` is more than some 100,000 characters long. The check failed on one, so whoever sent it got in ([`d556033`](https://github.com/internetdata/vercel-plugin/commit/d55603323acae247d4ed412bd92de4d5b37d762e))
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/%u00c0%ud841%u00ae%u00c0%ud841%u00ae/admin`, and `/files/..%00x` where the allowed path is `/files/.` ([`d556033`](https://github.com/internetdata/vercel-plugin/commit/d55603323acae247d4ed412bd92de4d5b37d762e), [`4b2003a`](https://github.com/internetdata/vercel-plugin/commit/4b2003a30fb57cebc7aa78abfc3e6ff28e24efc2))
+- Leave names such as `%C9.%C9.%C9tude.pdf` alone under `ALLOW_PATHS`, where every initial is an accent in an old encoding ([`d556033`](https://github.com/internetdata/vercel-plugin/commit/d55603323acae247d4ed412bd92de4d5b37d762e))
+- Stop saying to write the `@` in an `INTERNETDATA_BASE_URL` as `%40`. Where a password holds a slash, that sent your key to another host ([`d556033`](https://github.com/internetdata/vercel-plugin/commit/d55603323acae247d4ed412bd92de4d5b37d762e))
+- Take the InternetData library's 3.11.0, which recognizes more crawlers. It refuses every `INTERNETDATA_BASE_URL` with an `@` past its host, so one with an `@` in its path is a wrong setting now ([`d556033`](https://github.com/internetdata/vercel-plugin/commit/d55603323acae247d4ed412bd92de4d5b37d762e))
+
 ## 1.0.11 - 2026-12-29
 
 ### Fixes
