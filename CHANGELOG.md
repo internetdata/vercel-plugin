@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.14 - 2026-12-31
+
+### Fixes
+
+- Check the visitor when a header can send a request for an allowed path to a different page. An address you allowed still gets through ([`f72ed10`](https://github.com/internetdata/vercel-plugin/commit/f72ed10cdb776920bb008d474fe45e874c362fc4))
+- Check more paths that can leave an allowed directory and leave file names with a dot beside an emoji alone ([`f72ed10`](https://github.com/internetdata/vercel-plugin/commit/f72ed10cdb776920bb008d474fe45e874c362fc4))
+
 ## 1.0.13 - 2026-12-31
 
 ### Fixes

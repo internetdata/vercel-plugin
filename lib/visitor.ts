@@ -8,7 +8,7 @@ import { judge } from './rules.ts';
 
 export { readVisitor } from './record.ts';
 
-const USER_AGENT = 'internetdata-vercel/1.0.13';
+const USER_AGENT = 'internetdata-vercel/1.0.14';
 
 export const warn = onceEach((message) => console.warn(message));
 
