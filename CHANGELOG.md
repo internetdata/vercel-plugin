@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.13 - 2026-12-31
+
+### Fixes
+
+- Look up more paths that can step out of `ALLOW_PATHS`, such as `/webhooks/.%C2.%E9admin` and `/webhooks/%c0%ae%c0%ae%c0%c0admin` ([`bad2b72`](https://github.com/internetdata/vercel-plugin/commit/bad2b72bfdf58821c37b6f4959b44ae722d02adb), [`b5c1134`](https://github.com/internetdata/vercel-plugin/commit/b5c11346216b8a8d6b076cd06e3a368b3aa73f22))
+- Leave names such as `%8A.%8A.%8Akoda.pdf` alone under `ALLOW_PATHS`, where every initial is an accent in an old encoding ([`bad2b72`](https://github.com/internetdata/vercel-plugin/commit/bad2b72bfdf58821c37b6f4959b44ae722d02adb))
+
 ## 1.0.12 - 2026-12-30
 
 ### Fixes
