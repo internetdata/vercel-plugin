@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.15 - 2026-12-31
+
+### Fixes
+
+- Check visitors when the server can strip an allowed prefix using `X-Script-Name` ([`36a1daa`](https://github.com/internetdata/vercel-plugin/commit/36a1daaca6bf21b071ba1a6b19ffd7c020a50a65))
+- Check the last part of an allowed prefix for a dot even when it is encoded, without looking up ordinary files deeper in that folder ([`36a1daa`](https://github.com/internetdata/vercel-plugin/commit/36a1daaca6bf21b071ba1a6b19ffd7c020a50a65))
+
 ## 1.0.14 - 2026-12-31
 
 ### Fixes
