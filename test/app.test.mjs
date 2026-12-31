@@ -152,6 +152,7 @@ describe('with rules', () => {
         const res = await app.get('/api/visitor', '185.65.134.20', { 'x-internetdata': '{}' });
         assert.deepEqual([res.status, await res.json()], [200, null]);
         assert.equal((await app.get('/api/health', '185.65.134.21')).status, 404);
+        assert.equal((await app.get('/api/health', VPN, { 'X-Original-URL': '/status' })).status, 403);
         assert.equal(seen.some((call) => ['185.65.134.20', '185.65.134.21'].includes(call.ip)), false);
     });
 });

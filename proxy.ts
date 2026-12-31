@@ -34,7 +34,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 // The refusal of a visitor your rules match. For any other, the record goes on the request's headers.
 async function check(request: NextRequest, headers: Headers): Promise<NextResponse | undefined> {
     const path = request.nextUrl.pathname;
-    if (guard === undefined || settings === undefined || isAllowed(settings, defaultIpSelector(request), path)) {
+    if (guard === undefined || settings === undefined
+        || isAllowed(settings, defaultIpSelector(request), path, headers.keys())) {
         return undefined;
     }
     const lookup = await guard(request);
