@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.16 - 2027-01-01
+
+### Fixes
+
+- Check the visitor when an allowed prefix ends in a dot and the server can stop reading the path there. ([`be31d58`](https://github.com/internetdata/vercel-plugin/commit/be31d5867ca8ed753d29c635a30ceb5c88b3c23b))
+- File names that start with a dot and a space still match, even with a percent sign in the name ([`46c6a7a`](https://github.com/internetdata/vercel-plugin/commit/46c6a7aa3fcae6605c083190ea0cab06e9a276f0))
+
 ## 1.0.15 - 2026-12-31
 
 ### Fixes
