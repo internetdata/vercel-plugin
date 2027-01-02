@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.18 - 2027-01-02
+
+### Fixes
+
+- Take `s.r.l`, `s.p.a` or `b.v` in lowercase behind a company's name in `BLOCK_COMPANIES`, as in `Example Hosting, s.r.l`. It was refused as a wrong setting, and then every visitor got in ([`be37631`](https://github.com/internetdata/vercel-plugin/commit/be376314203fef47dd39635aa6d5a5295935089f))
+- Check the visitor at more spellings of a path out of `/assets`, such as `/assets/img..%E9/admin` and `/assets/img..%00x` ([`1384652`](https://github.com/internetdata/vercel-plugin/commit/1384652b756e5fe82b7ef8a9be6ec4b7a0fd74d5))
+
 ## 1.0.17 - 2027-01-02
 
 ### Fixes
