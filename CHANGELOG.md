@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.17 - 2027-01-02
+
+### Fixes
+
+- Check the visitor at a path such as `/assets../admin` when `/assets` is allowed. A server that puts a folder in the prefix's place could open a folder beside it with no check ([`8fbf7b6`](https://github.com/internetdata/vercel-plugin/commit/8fbf7b6e39e513cb52d6254c6e4472cfe8c8c63a), [`d96f959`](https://github.com/internetdata/vercel-plugin/commit/d96f959b028e0f65cabe647ef2628061d7511c9f))
+- After an allowed prefix that ends in a dot, check the visitor where a server could stop reading the path behind a space or a stray byte too ([`8fbf7b6`](https://github.com/internetdata/vercel-plugin/commit/8fbf7b6e39e513cb52d6254c6e4472cfe8c8c63a))
+
 ## 1.0.16 - 2027-01-01
 
 ### Fixes
